@@ -1,0 +1,31 @@
+{
+  "product": "TOKENIQ HALO",
+  "version": "6.0.16",
+  "channel": "public beta",
+  "language": "en-US",
+  "date": "2026-12-23",
+  "download": "https://tokeniq-halo-mac-beta.zestychest512.chatgpt.site/HALO-6.zip",
+  "bytes": 294449,
+  "sha256": "7ffc1220374595a96a4e6be8f966245b08c45b9d855a60989d2933c0299815dc",
+  "components": {
+    "macOS": "13+, Intel and Apple silicon. Ad hoc signed, not notarized.",
+    "Windows": "Source and Start-HALO.cmd. Requires .NET Framework 4.8 compiler. Not compiled or live tested.",
+    "Chrome": "5.0.9 unpacked extension for ChatGPT, Claude and Gemini. Sends Claude usage to HALO Desktop on the same computer."
+  },
+  "voice": "Samantha US on Mac. Windows uses Samantha US if installed, otherwise its US English voice. Desktop hands-free commands on Mac only.",
+  "limits": "No universal live token balance. Mac and Windows read local Codex records. On Mac, Claude percentages come from the open Claude desktop app with Accessibility permission, or from the Chrome extension. On Windows they need the Chrome extension with the Claude usage page open. The weekly number from the Claude desktop app is not confirmed on a live usage card yet. Claude does not publish a remaining token count.",
+  "files_sha256": {
+    "START.txt": "b18d6951011e02098dfab8df2907ec302253eb18efaea81f5de38918f4c0dc05",
+    "Mac/HALO Desktop.app/Contents/_CodeSignature/CodeResources": "bee700120c12236a471ee598a6fb7fb66f2d86077e4610b2d597dbc91cee9cc2",
+    "Mac/HALO Desktop.app/Contents/MacOS/HALO": "2a7fc5fa1d52ba21ae326364100543052b23c35f583de9a92d46290750a82f0a",
+    "Mac/HALO Desktop.app/Contents/Resources/desk.html": "8488b2e64bbfd61a78f3f4f5ca9738eb35704a258e628634c5289a66806bc858",
+    "Mac/HALO Desktop.app/Contents/Info.plist": "35b647d80ef2a3a3f1cd2936cc7161a8bcf96bd4124ddefae4f603021424cf02",
+    "Windows/Start-HALO.cmd": "400034614de59e2155f1c643e19b23ad2bf9a82d31589d2d9f3dbdb617070343",
+    "Windows/Halo.cs": "dbb453724f33cea868e3a0e37c460c21967146831abd85cedd487f77a9584e17",
+    "Chrome/voice.html": "86b0e8de01e835170b63fb836224bf406050ca17d4849bef39f4c4958aac5e85",
+    "Chrome/worker.js": "b9fdc2ecc22ad585591b4451d8c20e435075295ef419ed3d4cb1649656fee146",
+    "Chrome/manifest.json": "3cf4a4c84a1c408e2e74715c7029306661f869c8d4f59384cccf932c95d07355",
+    "Chrome/voice.js": "1bf6a3246c1423615f06b9ccafe50c79d6363f6cea4ff37a2515f560d9844d97",
+    "Chrome/halo.js": "e119b54b0686109f605135ce6829bba053b2f2da0055d5f879ed8f283472a281"
+  }
+}
