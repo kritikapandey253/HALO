@@ -1,0 +1,292 @@
+<!doctype html><meta charset=utf-8><style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#effbff,#cee6fc 43%,#edf5ff 74%);color:#112b50;font:13px -apple-system;min-height:100vh;padding:15px}header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:6px}b{letter-spacing:2px}button{font:600 12px -apple-system;border:none;color:inherit;border-radius:12px;background:#ffffffad;padding:9px 11px;cursor:pointer}button:hover{filter:brightness(.94)}#face{display:block;position:relative;margin:0 auto;width:196px;height:175px;background:none}#face:after{content:'';position:absolute;bottom:4px;left:24%;width:52%;height:10px;border-radius:100%;background:#3474a580;filter:blur(6px)}
+#head{position:absolute;width:148px;height:131px;top:17px;left:22px;border-radius:48% 39% 40% 44%;background:radial-gradient(ellipse at 18% 8%,#9effe8,transparent 36%),linear-gradient(155deg,#d2e7fa,#fff 42%,#c2d5ee 80%,#659fff);box-shadow:inset 1px 2px 4px white,inset 8px -9px 12px #63ecd983,inset -7px -12px 14px #4584ff7a;animation:float 4s ease-in-out infinite;transform:rotate(-13deg)}
+@keyframes float{50%{translate:0 -6px;transform:rotate(-8deg)}}
+i{position:absolute;width:24px;height:41px;border-radius:50%;background:radial-gradient(ellipse at 20% 40%,#a2f7ff,#348aff 55%,#12448d);border:1px solid #95fdff;box-shadow:3px 1px 4px #285b9f80;left:-6px;top:51px}i+i{left:auto;right:-6px;top:48px;transform:scaleX(-1)}
+#glass{position:absolute;inset:19px 9px 19px 27px;border-radius:40% 30% 32% 38%;background:linear-gradient(49deg,transparent 67%,#7090d32e 68%,#c1daff99 100%),radial-gradient(ellipse at 45% 56%,#031019 30%,#0c192c 70%,#284970);border:2px solid #0d2032;box-shadow:0 0 0 2px #fff,0 0 7px 3px #7796b9,inset 0 -4px 9px #4880a655}
+em{position:absolute;top:32%;left:28%;width:9%;height:29%;background:#a1ffe7;border-radius:20px;box-shadow:0 0 10px #30ffd4;animation:blink 4.5s infinite}em+em{left:72%}@keyframes blink{0%,92%,97%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}strong{position:absolute;left:46%;top:61%;width:17%;height:10%;border-bottom:3px solid #9fffe4;border-radius:50%;filter:drop-shadow(0 0 4px #2affe1)}.talk strong{animation:say .32s infinite alternate}@keyframes say{60%,100%{height:17%;background:#9fffe4;transform:scaleX(.72)}}
+#msg{text-align:center;margin:3px 0 14px;font-weight:500}main{background:#ffffffb0;border-radius:20px;padding:13px;box-shadow:0 5px 20px #386ca914}textarea{resize:none;width:100%;height:72px;background:white;color:inherit;border:1px solid #d5e3f5;border-radius:12px;padding:10px;font:14px/1.4 -apple-system;margin:10px 0}nav button{background:#e2edfb;flex:auto}nav button:first-child{background:#143059;color:white}details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:6px}#list button{display:block;width:100%;text-align:left;margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere}small{color:#425d81}footer{text-align:center;margin-top:13px}.mini header,.mini main,.mini footer,.mini p{display:none}.mini{padding:0;overflow:hidden}.mini #face{left:-12px;top:5px} @media(prefers-reduced-motion:reduce){#head,em{animation:none}}
+select{font:13px -apple-system;color:inherit;background:white;border:1px solid #bfd3ea;border-radius:8px;padding:5px}#voices{margin:0 0 9px}footer{margin-top:6px}body{border-radius:22px}body.mini,body.alert{background:transparent;padding:0;overflow:hidden}body:is(.mini,.alert) :is(main,header,footer,p){display:none}
+body:is(.mini,.alert) #face{position:fixed;right:0;bottom:0;left:auto;top:auto;transform:scale(.59);transform-origin:right bottom;cursor:grab;touch-action:none}
+#head{rotate:23deg}aside{display:none}body.alert aside{display:block;position:absolute;top:11px;right:12px;background:white;border-radius:23px;padding:16px;width:260px;text-align:center;box-shadow:0 4px 12px #15346130;color:#101e33}
+aside:after{content:'';position:absolute;right:57px;bottom:-12px;border:14px solid transparent;border-top:18px solid white;border-bottom:0}
+#used{font-size:17px;font-weight:550;margin:6px auto;max-width:205px}#kind{font-size:10px;letter-spacing:1.4px;color:#427390}#question{margin-bottom:10px}#keep,#demo{background:#153356;color:white}#later,#all{background:#edf4fb}#later{margin-top:6px;padding:6px 10px}#budget{width:72px}#connection{display:block;margin:5px 0}#face{user-select:none}#face *{pointer-events:none}
+#numbers{font-weight:500;color:#316187;margin-bottom:6px}#reviewChat{color:#235ea0;padding:7px 0 0;font-size:12px}#used{max-width:235px}#budget{width:67px}body.alert aside{padding:13px}#question{margin:6px 0}body.board #face{height:153px}body.board #head{scale:.9}body.board #face:after{bottom:0}body.board main{padding:10px}#voices{margin:6px 0}#connection{min-height:14px}
+</style><body class="mini"><aside><div id=kind></div><div id=used></div><div id=numbers></div><div id=question></div><button id=keep>Save chat</button> <button id=all>Save all</button><br><button id=later>Stop voice</button> <button id=reviewChat>Review a claim</button></aside>
+<header><b>HALO</b><section><button id=pin>On top ✓</button><button onclick="sizeMode()">Bubble</button></section></header>
+<button id=face aria-label="Toggle compact mode" onclick="sizeMode()"><span id=head><i></i><i></i><span id=glass><em></em><em></em><strong></strong></span></span></button>
+<p id=msg>Hi, I’m HALO. What are we working on?</p>
+<main><section><b id="micstate">Mic setup</b><button id="mic">Mic off</button></section><small>“Halo, can you hear me?” · Say “Stop listening” to mute.</small><b id="limits">Codex · checking limits</b><small id="resets"></small><button id="ask">Hear limits</button><small id="bytes"></small><section><button id="folder">Saved file</button><button id="audit">Review</button></section><small id="report"></small><small>Paste chat text or a response with usage JSON.</small><section id=voices><label for=voice>Voice</label><select disabled id=voice></select><button id=preview>▶ Preview</button></section><section><b>Scratchpad</b><small id=count>0 bytes</small></section>
+<textarea id=pad placeholder="Paste text or write a note here…" oninput="update()"></textarea>
+<nav><button id=read>▶ Speak</button><button id=trim>Shorten</button><button id=copy>Copy</button><button id=save>Save</button></nav>
+<details><summary id=label>Saved notes</summary><small>Select a note to load it into your scratchpad.</small><div id=list></div></details></main>
+<footer><small>Stored on this Mac · Click the robot for mini mode</small></footer>
+<script>
+globalThis.TQ={
+ count(t){return Math.ceil([...t].reduce((n,c)=>n+(c.charCodeAt(0)>127?1:/[\w ]/.test(c)?.27:.55),0))},
+ adapters:{
+ 'chatgpt.com':['#prompt-textarea','[data-message-author-role="user"]','[data-message-author-role="assistant"]'],
+ 'claude.ai':['.ProseMirror[contenteditable=true]','[data-testid="user-message"]','[data-is-streaming]'],
+ 'gemini.google.com':['rich-textarea [contenteditable=true]','user-query','model-response'],
+ custom:['[data-tokeniq-draft]','[data-tokeniq-user]','[data-tokeniq-assistant]']
+ },
+ threshold(n,b){return [100,95,85,70,50].find(x=>b>0&&100*n>=x*b)||0},
+ improve(t,mode){
+ if(mode==='Preserve full detail'||/[`{}<>]|https?:|["“]|^\s{2}/m.test(t))return t
+ let a=t.replace(/\b(teh|recieve|pleese|plese|seperate|sentance)\b/gi,w=>({teh:'the',recieve:'receive',pleese:'please',plese:'please',seperate:'separate',sentance:'sentence'})[w.toLowerCase()])
+ .replace(/^(please |could you please |i would like you to )/i,'').replace(/\b(please|the|and|to) +\1\b/gi,'$1')
+ if(mode==='Maximum compression')a=a.replace(/\bin order to\b/gi,'to').replace(/\bat this point in time\b/gi,'now')
+ return a.trim()||t
+ },
+ rank(rows,t){
+ const terms=s=>new Set(s.toLowerCase().match(/[\p{L}\p{M}\d_]{3,}/gu)||[])
+ const q=terms(t)
+ return rows.map(r=>[r,[...terms(r.text)].filter(x=>q.has(x)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0])
+ }
+}
+
+const $=id=>document.getElementById(id),pad=$('pad'),post=(op,data='')=>webkit.messageHandlers.halo.postMessage({op,data,speaker:$('voice').value}),msg=t=>$('msg').textContent=t
+let notes=[],topmost=true,old=null
+$('pin').onclick=()=>{topmost=!topmost;post('pin',topmost?'yes':'no');$('pin').textContent=topmost?'On top ✓':'On top'}
+function update(){old=null;$('report').textContent='';$('trim').textContent='Shorten';$('count').textContent=new TextEncoder().encode(pad.value).length+' bytes'}
+$('trim').onclick=()=>{if(old!==null){pad.value=old;update();return}let t=pad.value;pad.value=TQ.improve(t,'Maximum compression');update();if(t!==pad.value){old=t;$('trim').textContent='Undo'}else msg('No simple cuts found.')}
+function finish(err){if(document.body.className==='alert'&&$('used').textContent==='Voice reply')showCurrent();if(document.body.className==='alert')holdUntil=Math.max(holdUntil,Date.now()+16000);$('head').classList.remove('talk');$('read').textContent='▶ Speak';msg(err?'Samantha US unavailable.':'Ready when you are.')}
+$('read').onclick=()=>{if($('head').classList.contains('talk')){post('stop');finish();return}$('head').classList.add('talk');$('read').textContent='Stop';msg('Speaking…');post('talk',pad.value.trim()||'Hi, I’m Halo. I’m here to help you with your notes and prompts.')}
+$('copy').onclick=()=>{if(pad.value){post('copy',pad.value);msg('Copied to clipboard.')}}
+function restore(data){notes=JSON.parse(data);$('bytes').textContent=notes.length+' saved · '+new TextEncoder().encode(data).length+' bytes of JSON';$('label').textContent='Saved notes · '+notes.length;$('list').replaceChildren();for(let text of notes){let b=document.createElement('button');b.textContent=text.slice(0,85);b.onclick=()=>{pad.value=text;update();scrollTo(0,0)};$('list').append(b)}}
+$('save').onclick=()=>{let t=pad.value.trim();if(!t)return msg('Write something first.');let data=JSON.stringify([t,...notes.filter(x=>x!==t)]);post('save',data);restore(data);msg('Saving…')}
+function setVoices(names,chosen){
+const accents={Samantha:'US'}
+for(const name of names)$('voice').add(new Option(name+' · '+accents[name],name))
+if(names.includes(chosen))$('voice').value=chosen
+}
+$('voice').onchange=()=>{post('stop');finish();post('speaker',$('voice').value)}
+$('preview').onclick=()=>{$('head').classList.add('talk');$('read').textContent='Stop';msg('Speaking…');post('talk','Would you like to save your chat?')}
+post('load');post('notes')
+function checkHalo(){pad.value='Please test';$('trim').click();if(pad.value!=='test')return 'trim';$('save').click();return notes[0]==='test'&&$('head').offsetWidth>0?'PASS':'fail'}
+function mode(v){document.body.className=v;post('size',v==='mini'?'small':v);scrollTo(0,0)}
+function sizeMode(){if(document.body.className==='board')showCurrent();else mode('board')}
+let lastAlert=0,delay
+function announce(text){holdUntil=Date.now()+22000;$('head').classList.add('talk');$('read').textContent='Stop';post('talk',text)}
+function reportUsage(t){
+ let x;try{x=JSON.parse(t)}catch{return ''}
+ const u=x?.usage||x?.usageMetadata||x
+ const n=u?.total_tokens??u?.totalTokenCount
+ if(!Number.isSafeInteger(n)||n<0)return ''
+ return 'This response reports '+n+' tokens used. Would you like to save your chat?'
+}
+let current='',claudeReading=null,holdUntil=0
+// Remaining Claude credits: the balance if shown, otherwise what is left of the monthly limit.
+function claudeCredits(text){
+ const money='((?:US\\$|[$€£₹])\\s?\\d[\\d,]*(?:\\.\\d+)?)',find=re=>text.match(new RegExp(re,'i'))?.[1]||''
+ const bal='(?:current balance|remaining balance|credit balance|credits? remaining|balance remaining)',lim='(?:monthly (?:spend(?:ing)? )?limit)'
+ const before=find(money+'\\s*'+bal),after=find(bal+'\\s*:?\\s*'+money),limBefore=find(money+'\\s*'+lim),limAfter=find(lim+'\\s*:?\\s*'+money)
+ const balance=before&&after?(limAfter&&!limBefore?after:before):before||after
+ if(balance)return balance
+ const spent=find(money+'\\s*spent'),limit=limBefore||limAfter,n=s=>Number(s.replace(/[^\d.]/g,''))
+ return spent&&limit?limit.match(/^\D*/)[0]+Math.max(0,n(limit)-n(spent)).toFixed(2)+' of '+limit+' monthly limit':''
+}
+// Reads both Claude layouts: "Current session … 38% used" and "5-hour limit 13% … Resets 7:50 PM".
+function claudeUsage(text,now=Date.now()){
+ const five=/current session|5[- ]?(?:hours?|hrs?|h)\b[^\n]{0,8}limit/i
+ const read=(from,stop)=>{
+ if(from<0)return null
+ let part=text.slice(from);const cut=part.slice(1).search(stop);if(cut>=0)part=part.slice(0,cut+1)
+ const m=part.match(/(\d{1,3}(?:\.\d+)?)\s*%\s*(left|remaining)?/i)
+ if(!m||+m[1]>100)return null
+ return {left:+(m[2]?+m[1]:100-m[1]).toFixed(2),...when(part)}
+ }
+ const when=part=>{
+ const line=part.match(/\bresets?\s+[^\n·|]{1,40}/i)?.[0].trim()||''
+ const t=line.match(/^resets? in (?:(\d+)\s*d(?:ays?)?)?\s*(?:(\d+)\s*h(?:rs?|ours?)?)?\s*(?:(\d+)\s*m(?:ins?|inutes?)?)?\.?$/i)
+ const ms=t?((+t[1]||0)*1440+(+t[2]||0)*60+(+t[3]||0))*60000:0
+ return {label:line,reset:ms?now+ms:0}
+ }
+ const session=read(text.search(five),/weekly|this week|usage credits|extra usage/i)
+ const lead=text.match(/(\d{1,3}(?:\.\d+)?)\s*% of your weekly limit used/i)
+ const weekly=lead&&+lead[1]<=100?{left:+(100-lead[1]).toFixed(2),...when(text.slice(Math.max(0,text.search(/this week/i))))}:read(text.search(/^[ \t]*this week\b/im)>=0?text.search(/^[ \t]*this week\b/im):text.search(/weekly/i),/current session|5[- ]?hour|usage credits|extra usage|usage we.re covering|limit resets/i)
+ const credits=claudeCredits(text)
+ return session||weekly||credits?{claude:true,session,weekly,credits,at:now}:null
+}
+// Plain strings for the desktop bubble.
+function claudeFlat(r){
+ const time=w=>!w?'':(w.reset?new Date(w.reset).toLocaleString('en-US',{...(w.reset-r.at>86400000?{weekday:'short'}:{}),hour:'numeric',minute:'2-digit'}):w.label.replace(/^resets?\s+(?:at |on )?/i,'')).replace(/\s+/g,' ')
+ return {session:r.session?String(r.session.left):'',sessionReset:time(r.session),weekly:r.weekly?String(r.weekly.left):'',weeklyReset:time(r.weekly),credits:r.credits||''}
+}
+function parseClaude(t){
+ if(!/current session|5[- ]?(?:hours?|hrs?|h)\b[^\n]{0,8}limit/i.test(t))return null
+ const r=claudeUsage(t);return r&&(r.session||r.weekly)?{...claudeFlat(r),at:Date.now()}:null
+}
+function claudeWords(r){
+ return [r.session&&r.session+' percent left on your five hour limit',r.sessionReset&&'It resets '+r.sessionReset,r.weekly&&r.weekly+' percent left this week',r.credits&&r.credits+' credits left'].filter(Boolean).join('. ')
+}
+function claudeBubble(voice,changed){
+ const r=claudeReading&&Date.now()-claudeReading.at<3600000?claudeReading:null
+ $('kind').textContent=r?'CLAUDE · '+new Date(r.at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'CLAUDE'
+ $('used').textContent=r?'5 hours · '+pct(r.session||null)+' left':'Usage not connected'
+ $('numbers').textContent=r?'Weekly '+pct(r.weekly||null)+' left · '+(r.credits||'—')+' credits':'Click here to connect Claude'
+ $('question').textContent=(r?.sessionReset?'Resets '+r.sessionReset+' · ':'')+'Save chat?'
+ mode('alert')
+ if(voice)(changed?usageVoice:announce)(r?(changed?'Claude usage changed. ':'Claude usage. ')+claudeWords(r)+'.'+(changed?' Would you like to save your chat?':''):'Claude usage is not connected. Click connect Claude.')
+}
+// Text of Claude's usage page, opened inside HALO. Returns the reading so the app can keep it.
+function claudePage(t){
+ const r=parseClaude(t);if(!r)return null
+ const {at,...flat}=r,o=claudeReading
+ if(!o||Date.now()-o.at>60000||['session','weekly','credits'].some(k=>o[k]!==flat[k]))claudeFeed(flat)
+ return flat
+}
+$('numbers').style.cursor='pointer';$('numbers').addEventListener('click',e=>{if(current==='Claude'){e.stopPropagation();post('connect','')}})
+// Called by the app for each reading from the Chrome extension.
+function claudeFeed(d){
+ const clean=k=>String(d[k]||'').slice(0,60),percent=k=>/^\d{1,3}(\.\d+)?$/.test(d[k])&&+d[k]<=100?d[k]:''
+ const next={session:percent('session'),sessionReset:clean('sessionReset'),weekly:percent('weekly'),weeklyReset:clean('weeklyReset'),credits:clean('credits'),at:+d.at||Date.now()}
+ if(!next.session&&!next.weekly&&!next.credits)return
+ const old=claudeReading,changed=!!old&&['session','weekly','credits'].some(k=>old[k]&&next[k]&&old[k]!==next[k])
+ claudeReading=next
+ if(!current)current='Claude'
+ if(document.body.className==='board')return
+ if(lowAsk('Claude',[next.session,next.weekly])||asking())return
+ if(changed)claudeBubble(true,true)
+ else if(current==='Claude'&&(!old||!$('head').classList.contains('talk')))claudeBubble()
+}
+function showCurrent(voice=false){
+ target=''
+ if(current==='Claude')return claudeBubble(voice)
+ if(current==='Gemini'){
+ $('kind').textContent='GEMINI';$('used').textContent='Usage unavailable';$('numbers').textContent='Credits unavailable';$('question').textContent='Save chat?';mode('alert')
+ if(voice)announce('Gemini usage is unavailable. Would you like to save your chat?')
+ return
+ }
+ if(voice)post('limits');else meterBubble()
+}
+function askUsage(){showCurrent(true)}
+function activate(name){
+ if(!name)return
+ const changed=current!==name
+ current=name
+ if(asking())return
+ if(changed&&$('head').classList.contains('talk'))post('stop')
+ if(document.body.className!=='board')showCurrent()
+}
+$('later').onclick=()=>{post('stop');finish();showCurrent()}
+setTimeout(()=>{if(document.body.className==='mini')showCurrent()},500)
+setInterval(()=>{if(document.body.className==='alert'&&!$('head').classList.contains('talk')&&Date.now()>holdUntil)showCurrent()},15000)
+$('reviewChat').onclick=()=>{mode('board');pad.focus()}
+// Asks once each time a limit drops to 10% or less. Save chat then saves that service's chat.
+const LOW=10,LAST=5,lowAsked={},autoSaved={}
+let target='',quietSave=false,lastSpoke=0
+function usageVoice(text){if(Date.now()-lastSpoke<60000){holdUntil=Date.now()+22000;return}lastSpoke=Date.now();announce(text)}
+function lowAsk(service,values){
+ const known=values.filter(v=>v!=null&&v!=='').map(Number)
+ if(!known.length)return false
+ const left=Math.min(...known)
+ if(left>LOW){lowAsked[service]=false;delete autoSaved[service];return false}
+ // From 5% down, save without asking, and again at each drop so the file stays complete.
+ if(left<=LAST&&autoSaved[service]!==left){
+ const first=autoSaved[service]===undefined
+ autoSaved[service]=left;lowAsked[service]=true;quietSave=!first;post('autosave',service)
+ if(first)return true
+ }
+ if(lowAsked[service]||document.body.className==='board')return false
+ lowAsked[service]=true;target=service
+ $('kind').textContent='HALO · '+service.toUpperCase();$('used').textContent='Limit almost over';$('numbers').textContent=left+'% left';$('question').textContent='Would you like to save this chat?';mode('alert')
+ announce('Your '+service+' limit is almost over. '+left+' percent left. Would you like to save this chat?')
+ holdUntil=Date.now()+60000
+ return true
+}
+function asking(){return !!target&&Date.now()<holdUntil}
+// Full chats come from the files Codex and Claude Code keep on this Mac.
+function saveChat(all){
+ const who=target||current;target=''
+ if(!all&&who==='Gemini')return chatSaved({error:'Use Save chat in Chrome for Gemini.'})
+ holdUntil=Date.now()+120000;$('kind').textContent='HALO';$('used').textContent='Saving…';$('numbers').textContent=all?'All Claude and Codex chats':'Latest '+(who==='Claude'?'Claude':'Codex')+' chat';$('question').textContent='';mode('alert')
+ post(all?'saveall':'savechat',who)
+}
+function chatSaved(r){
+ if(r.auto&&(quietSave||document.body.className==='board')){if(r.error)msg(r.error);return}
+ $('kind').textContent='HALO';$('used').textContent=r.error?'Not saved':r.chats==='1'?'Chat saved':r.chats+' chats saved'
+ $('numbers').textContent=r.error||r.messages+' messages · Downloads/HALO';$('question').textContent='';mode('alert')
+ if(r.auto)$('question').textContent=r.auto+' limit is almost over'
+ announce(r.auto&&!r.error?'Your '+r.auto+' limit is almost over. Your chat was saved to Downloads.':r.error||(r.chats==='1'?'Your chat was saved.':r.chats+' chats were saved.'))
+}
+$('keep').onclick=()=>saveChat(false)
+$('all').onclick=()=>saveChat(true)
+pad.addEventListener('input',()=>{
+ clearTimeout(delay)
+ delay=setTimeout(()=>{
+ const t=pad.value.trim()
+ if(!t)return
+ const cr=parseClaude(t);if(cr){claudeReading=cr;current='Claude';claudeBubble(true);return}
+ const usage=reportUsage(t)
+ const result=review(t)
+ const line=usage||(result.startsWith('Incorrect')?result:result.startsWith('Check')?'Possible hallucination. Please verify this claim. Would you like to save this chat?':'Would you like to save your chat?')
+ $('report').textContent=usage||result
+ announce(line)
+ },1250)
+})
+function review(t){
+ if(!t.trim())return 'Paste a claim first.'
+ const m=t.trim().match(/^(-?\d{1,7})\s*([+*×-])\s*(-?\d{1,7})\s*=\s*(-?\d{1,15})[.]?$/)
+ if(m){
+ const a=Number(m[1]),b=Number(m[3]),v=m[2]==='+'?a+b:m[2]==='-'?a-b:a*b
+ return v===Number(m[4])?'This calculation is correct.':'Incorrect calculation. The answer is '+v+'.'
+ }
+ return /\d|always|never|guaranteed/i.test(t)?'Check this claim. It may be a hallucination. Facts are unverified.':'No obvious flags. Facts are unverified.'
+}
+$('audit').onclick=()=>{clearTimeout(delay);const r=reportUsage(pad.value)||review(pad.value);$('report').textContent=r;announce(r)}
+$('folder').onclick=()=>post('folder')
+let startPoint,dragged=false
+$('face').onpointerdown=e=>{startPoint=[e.screenX,e.screenY];dragged=false;$('face').setPointerCapture(e.pointerId)}
+$('face').onpointermove=e=>{if(!startPoint)return;const x=e.screenX-startPoint[0],y=e.screenY-startPoint[1];if(dragged||Math.hypot(x,y)>4){dragged=true;webkit.messageHandlers.halo.postMessage({op:'move',data:String(x),dy:String(y)});startPoint=[e.screenX,e.screenY]}}
+$('face').onpointerup=$('face').onpointercancel=()=>startPoint=null
+$('face').onclick=()=>{if(!dragged)sizeMode();dragged=false}
+function micStatus(line,on){
+ $('micstate').textContent=line;$('mic').textContent=on?'Mic off':'Mic on';$('face').title=line
+ $('face').style.filter=line.startsWith('Speech detected')?'drop-shadow(0 0 10px #358aff)':line.startsWith('Listening')?'drop-shadow(0 0 5px #38edbf)':'none'
+}
+$('mic').onclick=()=>post('mic')
+let reading={}
+function pct(value){return value==null?'—':value+'%'}
+function meterBubble(){
+ const d=reading
+ $('kind').textContent='CHATGPT CODEX · '+(d.stamp||'No recent data')
+ $('used').textContent='5 hours · '+pct(d.primary)+' left'
+ $('numbers').textContent='Weekly '+pct(d.secondary)+' left · '+(d.credits??'—')+' credits'
+ $('question').textContent=(d.primaryReset?'Resets '+d.primaryReset+' · ':'')+'Save chat?'
+ mode('alert')
+}
+function setMeter(data,speak){
+ const old=reading
+ reading=data
+ const d=data
+ $('limits').textContent='Codex · '+(d.plan||'')+' · '+(d.stamp||'No reading')
+ $('resets').textContent='5h left: '+pct(d.primary)+' · resets '+(d.primaryReset||'—')+' / Weekly left: '+pct(d.secondary)+' · resets '+(d.secondaryReset||'—')+' / Credits: '+(d.credits??'—')
+ if(!speak&&(lowAsk('Codex',[d.primary,d.secondary])||asking()))return
+ const changed=document.body.className!=='board'&&['primary','secondary','credits'].some(k=>old[k]!=null&&d[k]!=null&&old[k]!==d[k])
+ if(!changed&&(current==='Claude'||current==='Gemini')){if(speak)showCurrent(true);return}
+ if(speak||changed){holdUntil=Date.now()+22000;meterBubble()}else if($('kind').textContent.startsWith('CHATGPT CODEX')&&document.body.className==='alert')meterBubble()
+ if(speak||changed){
+ const parts=[]
+ if(d.primary!=null)parts.push(d.primary+' percent left on your five hour limit')
+ if(d.secondary!=null)parts.push(d.secondary+' percent left this week')
+ if(d.credits!=null)parts.push(d.credits+' credits left')
+ const line=parts.length?'ChatGPT Codex usage. '+parts.join('. ')+'.'+(changed?' Would you like to save your chat?':''):'No recent Codex limits available.'
+ if(speak)announce(line);else usageVoice(line)
+ }
+}
+$('ask').onclick=askUsage
+function respond(action){
+ clearTimeout(delay)
+ let line=''
+ if(action==='mute'){post('muted');line='Microphone off.'}
+ if(action==='hello')line='Yes, I can hear you.'
+ if(action==='balance'){askUsage();return}
+ if(action==='review')line=review(pad.value)
+ if(action==='save'){saveChat(false);return}
+ {
+ holdUntil=Date.now()+16000; $('kind').textContent='HALO · Samantha US';$('used').textContent='Voice reply';$('numbers').textContent=line;$('question').textContent='';mode('alert')
+ }
+ $('report').textContent=line;announce(line)
+}
+</script>
