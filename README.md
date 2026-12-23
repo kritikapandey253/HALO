@@ -14,6 +14,10 @@ A small floating robot for your desktop that shows how much of your Claude and C
 - Saves full Claude Code and Codex chats to `Downloads/HALO`.
 - The Chrome extension saves open ChatGPT and Claude chats as plain text.
 
+## How it works
+
+![HALO reads usage from Codex records, the Claude desktop app and Claude in Chrome, then shows a bubble, speaks, and saves chat files](HALO-workflow.png)
+
 ## Where the numbers come from
 
 | Source | How HALO reads it |
