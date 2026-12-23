@@ -4,7 +4,7 @@ A small floating robot for your desktop that shows how much of your Claude and C
 
 **Beta 6.0.16.** Mac app, Chrome extension, and Windows source.
 
-**[Download HALO-6.zip](HALO-6.zip)** · **[Watch the video](HALO-video.mp4)** (1:26, with sound)
+**[Download HALO-6.zip](HALO-6.zip)** · **[Watch the video](HALO-video.mp4)** (1:26, with sound) · **[Read the project report](HALO-Project-Report.pdf)**
 
 ## What it does
 
